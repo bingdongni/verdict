@@ -1,0 +1,76 @@
+site_name: Verdict
+site_description: Verifiable Multi-Agent Decision Reasoning Engine
+site_url: https://bingdongni.github.io/verdict/
+repo_url: https://github.com/bingdongni/verdict
+repo_name: bingdongni/verdict
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.code.annotate
+    - search.suggest
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick Start: quickstart.md
+  - Concepts:
+      - Decision Problems: concepts/decisions.md
+      - Reasoning Agents: concepts/agents.md
+      - Deliberation Protocols: concepts/protocols.md
+      - Decision Verification: concepts/verification.md
+      - Audit Trail: concepts/audit.md
+  - Tutorials:
+      - Investment Decision: tutorials/investment_decision.md
+      - Medical Triage: tutorials/medical_triage.md
+      - Policy Analysis: tutorials/policy_analysis.md
+      - AI Safety Audit: tutorials/ai_safety_audit.md
+  - API Reference: api/
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+            show_root_heading: true
+            members_order: source
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/bingdongni/verdict

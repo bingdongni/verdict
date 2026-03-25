@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a bug in Verdict
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal code or steps to reproduce the issue.
+      placeholder: |
+        ```python
+        from verdict import Decision, Tribunal
+        # ...
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behaviour
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Verdict Version
+      placeholder: "0.1.0"
+  - type: input
+    id: python
+    attributes:
+      label: Python Version
+      placeholder: "3.12"

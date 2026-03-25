@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  verdict:
+    build: .
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - VERDICT_LOG_LEVEL=INFO
+      - VERDICT_LOG_FORMAT=json
+    volumes:
+      - ./examples:/app/examples:ro
+      - verdict-audit:/app/audit
+    command: ["verdict", "--help"]
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - VERDICT_LOG_LEVEL=INFO
+      - VERDICT_LOG_FORMAT=json
+    volumes:
+      - verdict-audit:/app/audit
+    command: >
+      python -m uvicorn integrations.rest_api.app:app
+      --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  verdict-audit:
